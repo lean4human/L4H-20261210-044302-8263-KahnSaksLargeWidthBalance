@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty subset is included. The empty poset has width zero, and nonempty chains have width one, both below the chosen cutoff.",
+      "clause": "finite-posets-and-width",
+      "conclusion": "The supremum of Finset.card over the filtered powerset is the largest cardinality of an antichain and is measured in natural numbers.",
+      "definitions": "The powerset covers every subset of the finite carrier. Its filter requires both order comparisons to fail between distinct members.",
+      "dependencies": "The definition uses finite subsets, the partial order, and the natural-number supremum from Mathlib. Its interpretation is given on page 2.",
+      "hypotheses": "The Fintype and PartialOrder instances give precisely the finiteness and order laws needed to interpret an antichain.",
+      "nonvacuity": "Taking the entire carrier of a finite antichain realizes its cardinality as width, so the width gate admits arbitrarily large examples.",
+      "quantifiers": "The width is defined for every finite partially ordered carrier P. The filter tests all distinct x and y in each candidate subset.",
+      "scope_and_credit": "This is the width defined just before Conjecture 1.2 by Aires and Kahn. The large-width conjecture is credited there to Kahn and Saks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has one extension, and the empty set has the empty bijection. The threshold later ensures at least two elements for a pair.",
+      "clause": "linear-extensions",
+      "conclusion": "The filtered Finset is exactly E(P) after relabeling ranks. There is one function for each order-preserving enumeration of the elements.",
+      "definitions": "The predicate is Function.Bijective f together with Monotone f. The rank correspondence sends the index i in Fin to the paper rank i + 1.",
+      "dependencies": "The correspondence uses the increasing bijection between Fin n and the paper ranks 1 through n and the standard finite function enumeration.",
+      "hypotheses": "The source and Lean both require a finite partial order and a totally ordered rank set of matching size. Every order relation of P is preserved.",
+      "nonvacuity": "Every finite partial order has a linear extension, for example by listing a minimal element and iterating over the remaining finite poset.",
+      "quantifiers": "The finite enumeration includes every function from P to the finite chain of cardinality |P| and filters each by the two required properties.",
+      "scope_and_credit": "Aires and Kahn give this discrete rank definition in the introductory text on page 1. Every linear extension is included.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal arguments give an empty strict event. For distinct comparable arguments, the precedence event in the order direction has probability one.",
+      "clause": "uniform-precedence-probability",
+      "conclusion": "Dividing the selected count by the total count is the probability of the event that x precedes y when all extensions have equal weight.",
+      "definitions": "The numerator counts extensions with the strict rank comparison f x < f y. The denominator counts the whole extension set.",
+      "dependencies": "This depends on the extension enumeration and the rank correspondence. That correspondence preserves every strict comparison used by the filter.",
+      "hypotheses": "The uniform probability is meaningful because every finite poset has a linear extension. Both finite counts are cast to real numbers.",
+      "nonvacuity": "Linear extension existence gives a positive denominator, including for the finite partial orders satisfying the width hypothesis.",
+      "quantifiers": "The definition is available for each ordered pair x, y of elements of a finite poset. The balance clause below uses it for distinct pairs.",
+      "scope_and_credit": "Page 1 defines p(x ≺ y) for a uniform extension. The finite ratio expresses that distribution and makes its support explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the pair is comparable, the minimum is zero. For a two-element antichain, each of its two extensions contributes to one of the two events.",
+      "clause": "pair-balance",
+      "conclusion": "The minimum is the pair balance in the source. Both probabilities sum to one, so the pair balance is at most one half.",
+      "definitions": "The Lean min is taken in the reals and interchanges x and y in the second probability, exactly as the source defines δ_xy.",
+      "dependencies": "The argument uses the probability correspondence and trichotomy in the total order on ranks. No asymptotic comparison is needed for the definition.",
+      "hypotheses": "The surrounding target requires x ≠ y. Since the extension is injective, each extension puts one of the two elements strictly before the other.",
+      "nonvacuity": "Two-element antichains supply a pair of balance one half. More generally the width gate ensures the set of distinct pairs is nonempty.",
+      "quantifiers": "The target existentially chooses x and y after fixing the poset. It uses both precedence probabilities of this same ordered pair.",
+      "scope_and_credit": "Aires and Kahn define δ_xy on page 1. The balance of that pair is symmetric, so allowing ordered pairs in Lean preserves all possible values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero or one element the manuscript leaves the maximum undefined and the width cutoff is false. For two elements the maximum is attained.",
+      "clause": "maximum-pair-balance",
+      "conclusion": "The existence of a pair with balance strictly greater than one half minus ε is equivalent to δ(P) strictly exceeding that same bound.",
+      "definitions": "A threshold is exceeded by the finite maximum exactly when at least one member of the collection exceeds it. Here the values are the pair minima.",
+      "dependencies": "This equivalence uses attainment of a maximum on a nonempty finite set of real values and the established formula for pair balance.",
+      "hypotheses": "The assumptions W ≥ 2 and w(P) ≥ W give at least two elements. The set of distinct pairs is therefore finite and nonempty.",
+      "nonvacuity": "A two-element or larger antichain has distinct pairs, and any carrier meeting the cutoff contains an antichain with at least two elements.",
+      "quantifiers": "The maximum ranges over every distinct pair in the fixed finite P. The Lean existential ranges over the same two elements with explicit inequality.",
+      "scope_and_credit": "The maximum over distinct pairs is the definition on page 1. The existential formulation formalizes its use in the Kahn–Saks bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Increasing an integer threshold to at least two is harmless and makes the pair maximum defined. The inequality stays strict even at width exactly W.",
+      "clause": "uniform-width-threshold",
+      "conclusion": "The proposition asserts the positive uniform convergence direction in equation (2). The formal comparison one half minus ε < min is the manuscript greater-than bound.",
+      "definitions": "Width is the antichain cardinality and the witness min is the pair balance. The upper bound of one half makes the strict lower bound a limit criterion.",
+      "dependencies": "The correspondence uses the four Lean components for width, extensions, precedence and the pair witness. Since δ(P) ≤ one half, the lower bounds suffice.",
+      "hypotheses": "The only imposed conditions on P are finiteness, a partial order, and width at least W. There is no size ratio hypothesis.",
+      "nonvacuity": "Finite antichains attain every natural width, so every finite threshold is met. Positive ε can be arbitrarily small, as required for convergence.",
+      "quantifiers": "For every positive real ε, Lean chooses a single natural threshold W before quantifying over the carrier, its finiteness, and its order.",
+      "scope_and_credit": "This is Conjecture 1.2 as stated by Aires and Kahn on page 2 and attributed by them to Kahn and Saks. Theorem 2.6 relates other formulations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9018434dc955594f35d2f650d2092f901a9a7f5da69e18a2055ca74978428f5f",
+  "repository": "lean4human/L4H-20261210-044302-8263-KahnSaksLargeWidthBalance",
+  "reviewer_operation": "site-review-HPmA-YlNO_jvjhHvlex6IPsPWOksoKf-5tyEXz7aoWs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question in Aires and Kahn has the uniform quantifier order, one half as the limiting value, and all finite posets as the domain. The frozen README preserves these items and records the definitions of antichain width, extension, uniform precedence, pair balance and maximum pair balance. The six exact fragments cover these definitions and the full proposition. A cutoff of at least two can always be chosen and ensures the maximum is attained over a nonempty set. Since the two complementary precedence probabilities sum to one, the asserted strict lower bounds characterize convergence to one half. Conjecture 2.1 and the win and σ versions appear in the fixed source as equivalent formulations by Theorem 2.6 and equation (12).",
+  "source_digest": "c331fa6726ccb07844f61e6f78f1e6991e3db141400ec0c90790a648e2d068fd",
+  "target_id": "proposition"
+}

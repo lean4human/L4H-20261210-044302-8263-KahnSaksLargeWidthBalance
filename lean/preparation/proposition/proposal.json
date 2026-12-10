@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(P\\) be a finite poset, and let \\(w(P)\\) be the maximum size of an antichain in \\(P\\), a set of pairwise incomparable elements.",
+      "id": "finite-posets-and-width",
+      "lean_fragment": "noncomputable def KahnSaks.width (P : Type*) [Fintype P] [PartialOrder P] : ℕ := by\n  classical\n  exact\n    ((Finset.univ : Finset P).powerset.filter fun s =>\n      ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ¬ (x ≤ y) ∧ ¬ (y ≤ x)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linear extension is an order-preserving bijection from \\(P\\) to \\(\\{1,\\ldots,|P|\\}\\). Write \\(E(P)\\) for the set of all such bijections.",
+      "id": "linear-extensions",
+      "lean_fragment": "noncomputable def KahnSaks.linearExtensions (P : Type*) [Fintype P] [PartialOrder P] :\n    Finset (P → Fin (Fintype.card P)) := by\n  classical\n  exact Finset.univ.filter fun f => Function.Bijective f ∧ Monotone f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p(x\\prec y)=\\frac{|\\{f\\in E(P): f(x)<f(y)\\}|}{|E(P)|},",
+      "id": "uniform-precedence-probability",
+      "lean_fragment": "noncomputable def KahnSaks.precedesProbability {P : Type*} [Fintype P] [PartialOrder P]\n    (x y : P) : ℝ := by\n  classical\n  let extensions := KahnSaks.linearExtensions P\n  exact ((extensions.filter fun f => f x < f y).card : ℝ) / (extensions.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\delta_{xy}=\\min\\{p(x\\prec y),p(y\\prec x)\\}.",
+      "id": "pair-balance",
+      "lean_fragment": "min (KahnSaks.precedesProbability x y) (KahnSaks.precedesProbability y x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(|P|\\ge 2\\), define \\(\\delta(P)=\\max_{x,y\\in P,\\ x\\ne y}\\delta_{xy}\\).",
+      "id": "maximum-pair-balance",
+      "lean_fragment": "        ∃ x y : P, x ≠ y ∧\n          (1 / 2 : ℝ) - ε <\n            min (KahnSaks.precedesProbability x y) (KahnSaks.precedesProbability y x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does \\(\\delta(P)\\) converge to \\(1/2\\) uniformly as the width \\(w(P)\\) tends to infinity? More precisely, determine whether for every real \\(\\varepsilon>0\\) there is an integer \\(W\\ge 2\\) such that every finite poset \\(P\\) with \\(w(P)\\ge W\\) satisfies\n\\[\n\\delta(P)>\\frac{1}{2}-\\varepsilon.\n\\]",
+      "id": "uniform-width-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (ε : ℝ), 0 < ε → ∃ W : ℕ, 2 ≤ W ∧\n    ∀ (P : Type*) [Fintype P] [PartialOrder P],\n      W ≤ KahnSaks.width P →\n        ∃ x y : P, x ≠ y ∧\n          (1 / 2 : ℝ) - ε <\n            min (KahnSaks.precedesProbability x y) (KahnSaks.precedesProbability y x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b8295816a6d33c78e9e7cec077475cba8a98e085",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses convergence by one width cutoff for each positive real error and formalizes the balance bound by a witness pair.",
+      "credit": "Jeff Kahn and Michael Saks proposed the width conjecture in the 1984 work cited as [19]. Max Aires and Jeff Kahn state it as Conjecture 1.2 and establish equivalent formulations.",
+      "motivation": "The conjecture asks how close a wide finite poset must come to a fair relative order for some pair in a uniformly sampled linear extension.",
+      "statement": "Does \\(\\delta(P)\\) converge to \\(1/2\\) uniformly as the width \\(w(P)\\) tends to infinity? More precisely, determine whether for every real \\(\\varepsilon>0\\) there is an integer \\(W\\ge 2\\) such that every finite poset \\(P\\) with \\(w(P)\\ge W\\) satisfies\n\\[\n\\delta(P)>\\frac{1}{2}-\\varepsilon.\n\\]",
+      "title": "Kahn–Saks Conjecture on balanced pairs in large-width posets"
+    },
+    "zh": {
+      "contribution": "形式目标对每个正实误差选取一个统一宽度阈值，并用一对不同元素见证对最大平衡度的严格下界。",
+      "credit": "Aires 和 Kahn 在第 2 页将宽度猜想归于 Jeff Kahn 和 Michael Saks 的 1984 年论文［19］，并给出猜想 1.2 及其等价表述。",
+      "motivation": "猜想询问有限偏序集的宽度能否保证，在均匀随机的线性扩张中，有一对元素的两种相对次序各自以接近一半的概率出现。",
+      "statement": "\\(\\delta(P)\\) 是否在宽度 \\(w(P)\\) 趋于无穷时一致趋于 \\(1/2\\)？具体来说，问对任意实数 \\(\\varepsilon>0\\)，是否都存在整数 \\(W\\ge 2\\)，使每个满足 \\(w(P)\\ge W\\) 的有限偏序集 \\(P\\) 都满足\n\\[\n\\delta(P)>\\frac{1}{2}-\\varepsilon.\n\\]",
+      "title": "大宽度偏序集平衡对的 Kahn–Saks 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-044302-8263-KahnSaksLargeWidthBalance",
+  "review_scope": {
+    "boundary_cases": "The effective width cutoff excludes the empty poset, the singleton, and all chains. At width exactly W the conclusion is required, with a strict probability inequality.",
+    "correspondence": {
+      "conclusion": "A distinct pair has smaller precedence probability greater than one half minus the fixed error. The finite maximum has the same strict lower bound.",
+      "correspondence": "The Lean target chooses one cutoff before introducing P. Relabeling ranks by adding one matches paper ranks, and a witness pair is equivalent to the paper maximum test.",
+      "definitions": "Pages 1–2 give finite posets, largest antichains, order-preserving rank bijections, uniform precedence probability, pair balance and the maximum over distinct pairs.",
+      "hypotheses": "A positive real error is fixed first. The width lower bound applies to every finite poset and the cutoff may always be increased to at least two.",
+      "reviewer": "site-review-HPmA-YlNO_jvjhHvlex6IPsPWOksoKf-5tyEXz7aoWs",
+      "scope": "The frozen proposition is the width formulation of the Kahn–Saks conjecture. The maximum-incomparability, win and σ formulations are equivalent by Theorem 2.6 and equation (12).",
+      "source_statement": "Aires and Kahn, arXiv:2509.11549v1, page 2, Conjecture 1.2 and equation (2), including the following paragraph specifying uniformity over posets."
+    },
+    "dependencies": "The audited target uses Mathlib finite sets, partial orders, finite ranks and the real numbers. Equivalences cited from Section 2 explain the scope of the paper question.",
+    "domains": "The error and the probabilities are real, widths and thresholds are natural, and P is a type with finite enumeration and a partial order. Witnesses are elements of P.",
+    "nonvacuity": "Finite antichains have unbounded widths. Every finite poset has a linear extension, so the uniform counting probability has a positive denominator.",
+    "preparer": "site-publication-b8295816a6d33c78e9e7cec077475cba8a98e085",
+    "reviewer": "site-review-HPmA-YlNO_jvjhHvlex6IPsPWOksoKf-5tyEXz7aoWs",
+    "source_sha256": "c331fa6726ccb07844f61e6f78f1e6991e3db141400ec0c90790a648e2d068fd",
+    "target_digest": "4fab1e7f37a4a86f694d851c75cafff47c4c5b27ee3ace0627021eae4d73d64e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeff Kahn",
+      "Michael Saks"
+    ],
+    "locator": "Aires–Kahn, arXiv:2509.11549v1, §1, Conjecture 1.2, equation (2), p. 2. The equivalent Conjecture 2.1 and Theorem 2.6 are in §2, pp. 6–7.",
+    "path": "README.md",
+    "prior_credit": "Aires and Kahn attribute the width conjecture to J. Kahn and M. Saks, Balancing poset extensions, Order 1 (1984), 113–126, their reference [19]. Aires and Kahn prove the equivalence of the width and maximum-incomparability versions in Theorem 2.6 together with (12). Their Theorem 1.4 establishes convergence under additional conditions, including width at least a fixed positive fraction of the size of the poset.",
+    "revision": "b8295816a6d33c78e9e7cec077475cba8a98e085",
+    "sha256": "c331fa6726ccb07844f61e6f78f1e6991e3db141400ec0c90790a648e2d068fd"
+  },
+  "source_digest": "c331fa6726ccb07844f61e6f78f1e6991e3db141400ec0c90790a648e2d068fd",
+  "sources": {
+    "README.md": {
+      "sha256": "c331fa6726ccb07844f61e6f78f1e6991e3db141400ec0c90790a648e2d068fd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The largest cardinality of an antichain. -/\nnoncomputable def KahnSaks.width (P : Type*) [Fintype P] [PartialOrder P] : ℕ := by\n  classical\n  exact\n    ((Finset.univ : Finset P).powerset.filter fun s =>\n      ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ¬ (x ≤ y) ∧ ¬ (y ≤ x)).sup Finset.card\n\n/-- Linear extensions as monotone bijections to the finite chain of ranks. -/\nnoncomputable def KahnSaks.linearExtensions (P : Type*) [Fintype P] [PartialOrder P] :\n    Finset (P → Fin (Fintype.card P)) := by\n  classical\n  exact Finset.univ.filter fun f => Function.Bijective f ∧ Monotone f\n\n/-- The probability that x precedes y in a uniformly sampled linear extension. -/\nnoncomputable def KahnSaks.precedesProbability {P : Type*} [Fintype P] [PartialOrder P]\n    (x y : P) : ℝ := by\n  classical\n  let extensions := KahnSaks.linearExtensions P\n  exact ((extensions.filter fun f => f x < f y).card : ℝ) / (extensions.card : ℝ)\n\n/-- The Kahn–Saks conjecture as stated in Aires and Kahn, Conjecture 1.2, equation (2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (ε : ℝ), 0 < ε → ∃ W : ℕ, 2 ≤ W ∧\n    ∀ (P : Type*) [Fintype P] [PartialOrder P],\n      W ≤ KahnSaks.width P →\n        ∃ x y : P, x ≠ y ∧\n          (1 / 2 : ℝ) - ε <\n            min (KahnSaks.precedesProbability x y) (KahnSaks.precedesProbability y x)\n",
+    "state": "preparing",
+    "target_digest": "4fab1e7f37a4a86f694d851c75cafff47c4c5b27ee3ace0627021eae4d73d64e"
+  },
+  "target_id": "proposition"
+}

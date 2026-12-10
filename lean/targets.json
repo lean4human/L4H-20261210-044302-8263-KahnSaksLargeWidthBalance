@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，仅凭宽度是否就能保证存在一对元素，使它们在线性扩张中两种相对次序的概率任意接近各半。所求阈值适用于任意大小的有限偏序集。"
         }
       },
+      "review": {
+        "boundary_cases": "The effective width cutoff excludes the empty poset, the singleton, and all chains. At width exactly W the conclusion is required, with a strict probability inequality.",
+        "correspondence": {
+          "conclusion": "A distinct pair has smaller precedence probability greater than one half minus the fixed error. The finite maximum has the same strict lower bound.",
+          "correspondence": "The Lean target chooses one cutoff before introducing P. Relabeling ranks by adding one matches paper ranks, and a witness pair is equivalent to the paper maximum test.",
+          "definitions": "Pages 1–2 give finite posets, largest antichains, order-preserving rank bijections, uniform precedence probability, pair balance and the maximum over distinct pairs.",
+          "hypotheses": "A positive real error is fixed first. The width lower bound applies to every finite poset and the cutoff may always be increased to at least two.",
+          "reviewer": "site-review-HPmA-YlNO_jvjhHvlex6IPsPWOksoKf-5tyEXz7aoWs",
+          "scope": "The frozen proposition is the width formulation of the Kahn–Saks conjecture. The maximum-incomparability, win and σ formulations are equivalent by Theorem 2.6 and equation (12).",
+          "source_statement": "Aires and Kahn, arXiv:2509.11549v1, page 2, Conjecture 1.2 and equation (2), including the following paragraph specifying uniformity over posets."
+        },
+        "dependencies": "The audited target uses Mathlib finite sets, partial orders, finite ranks and the real numbers. Equivalences cited from Section 2 explain the scope of the paper question.",
+        "domains": "The error and the probabilities are real, widths and thresholds are natural, and P is a type with finite enumeration and a partial order. Witnesses are elements of P.",
+        "evidence": {
+          "audit_sha256": "2ac226ffcc37af410fe686425bfcba0ed89c1523c01dc9a34bf10a64d36581ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9018434dc955594f35d2f650d2092f901a9a7f5da69e18a2055ca74978428f5f"
+        },
+        "nonvacuity": "Finite antichains have unbounded widths. Every finite poset has a linear extension, so the uniform counting probability has a positive denominator.",
+        "preparer": "site-publication-b8295816a6d33c78e9e7cec077475cba8a98e085",
+        "reviewer": "site-review-HPmA-YlNO_jvjhHvlex6IPsPWOksoKf-5tyEXz7aoWs",
+        "source_sha256": "c331fa6726ccb07844f61e6f78f1e6991e3db141400ec0c90790a648e2d068fd",
+        "target_digest": "4fab1e7f37a4a86f694d851c75cafff47c4c5b27ee3ace0627021eae4d73d64e"
+      },
       "source": {
         "authors": [
           "Jeff Kahn",
@@ -35,7 +59,7 @@
         "revision": "b8295816a6d33c78e9e7cec077475cba8a98e085",
         "sha256": "c331fa6726ccb07844f61e6f78f1e6991e3db141400ec0c90790a648e2d068fd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4fab1e7f37a4a86f694d851c75cafff47c4c5b27ee3ace0627021eae4d73d64e"
     }
   }
