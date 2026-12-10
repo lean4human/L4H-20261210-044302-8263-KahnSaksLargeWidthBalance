@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-044302-8263-KahnSaksLargeWidthBalance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does \\(\\delta(P)\\) converge to \\(1/2\\) uniformly as the width \\(w(P)\\) tends to infinity? More precisely, determine whether for every real \\(\\varepsilon>0\\) there is an integer \\(W\\ge 2\\) such that every finite poset \\(P\\) with \\(w(P)\\ge W\\) satisfies\n\\[\n\\delta(P)>\\frac{1}{2}-\\varepsilon.\n\\]",
+          "title": "Kahn–Saks Conjecture on balanced pairs in large-width posets",
+          "value": "The conjecture asks whether width alone forces two elements whose relative order in a random linear extension is arbitrarily close to a fair coin. Its threshold would apply to posets of any size."
+        },
+        "zh": {
+          "statement": "\\(\\delta(P)\\) 是否在宽度 \\(w(P)\\) 趋于无穷时一致趋于 \\(1/2\\)？具体来说，问对任意实数 \\(\\varepsilon>0\\)，是否都存在整数 \\(W\\ge 2\\)，使每个满足 \\(w(P)\\ge W\\) 的有限偏序集 \\(P\\) 都满足\n\\[\n\\delta(P)>\\frac{1}{2}-\\varepsilon.\n\\]",
+          "title": "大宽度偏序集平衡对的 Kahn–Saks 猜想",
+          "value": "这个猜想问的是，仅凭宽度是否就能保证存在一对元素，使它们在线性扩张中两种相对次序的概率任意接近各半。所求阈值适用于任意大小的有限偏序集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jeff Kahn",
+          "Michael Saks"
+        ],
+        "locator": "Aires–Kahn, arXiv:2509.11549v1, §1, Conjecture 1.2, equation (2), p. 2. The equivalent Conjecture 2.1 and Theorem 2.6 are in §2, pp. 6–7.",
+        "path": "README.md",
+        "prior_credit": "Aires and Kahn attribute the width conjecture to J. Kahn and M. Saks, Balancing poset extensions, Order 1 (1984), 113–126, their reference [19]. Aires and Kahn prove the equivalence of the width and maximum-incomparability versions in Theorem 2.6 together with (12). Their Theorem 1.4 establishes convergence under additional conditions, including width at least a fixed positive fraction of the size of the poset.",
+        "revision": "b8295816a6d33c78e9e7cec077475cba8a98e085",
+        "sha256": "c331fa6726ccb07844f61e6f78f1e6991e3db141400ec0c90790a648e2d068fd"
+      },
+      "state": "preparing",
+      "target_digest": "4fab1e7f37a4a86f694d851c75cafff47c4c5b27ee3ace0627021eae4d73d64e"
+    }
+  }
 }
